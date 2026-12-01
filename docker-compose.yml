@@ -1,0 +1,88 @@
+services:
+  # PHP/Laravel uygulaması (web + API + admin)
+  app:
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+    container_name: tarife_app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - tarife
+
+  # Web sunucusu
+  web:
+    image: nginx:alpine
+    container_name: tarife_web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    networks:
+      - tarife
+
+  # Veritabanı
+  mysql:
+    image: mysql:8.0
+    container_name: tarife_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-tarife}
+      MYSQL_USER: ${DB_USERNAME:-tarife}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_ROOT_PASSWORD:-root}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - tarife
+
+  # Headless Chrome — JS ile yüklenen operatör sayfaları için (Panther buraya bağlanır)
+  chrome:
+    image: selenium/standalone-chromium:latest
+    container_name: tarife_chrome
+    restart: unless-stopped
+    shm_size: 2gb
+    ports:
+      - "4444:4444"
+    networks:
+      - tarife
+
+  # Zamanlanmış görevler (tarife çekme) — tek başına çalışan scheduler
+  scheduler:
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+    container_name: tarife_scheduler
+    restart: unless-stopped
+    working_dir: /var/www/html
+    command: php artisan schedule:work
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - tarife
+
+networks:
+  tarife:
+    driver: bridge
+
+volumes:
+  mysql_data:

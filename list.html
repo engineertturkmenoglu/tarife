@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tüm Tarifeler — En Uygun Mobil Tarifeler</title>
+    <meta name="description" content="Türkiye mobil tarifelerini operatör, internet ve fiyata göre filtreleyip karşılaştır.">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="http://127.0.0.1:8124" class="flex items-center gap-2 font-bold text-xl text-indigo-600">
+                <span class="text-2xl">📱</span> Tarife<span class="text-slate-400 font-normal">.kıyasla</span>
+            </a>
+            <nav class="hidden sm:flex gap-5 text-sm text-slate-600">
+                <a href="http://127.0.0.1:8124" class="hover:text-indigo-600">Ana Sayfa</a>
+                <a href="http://127.0.0.1:8124/tarifeler" class="hover:text-indigo-600">Tüm Tarifeler</a>
+                <a href="http://127.0.0.1:8124/en/en-ucuz" class="hover:text-indigo-600">En Ucuz</a>
+                <a href="http://127.0.0.1:8124/en/en-cok-internet" class="hover:text-indigo-600">En Çok İnternet</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8">
+            <h1 class="text-2xl font-extrabold text-slate-900 mb-1">Tüm Tarifeler</h1>
+    <p class="text-slate-500 mb-6">Kriterlerine göre süz, sana en uygununu bul.</p>
+
+    <div class="grid md:grid-cols-[260px_1fr] gap-6">
+        
+        <aside class="bg-white rounded-xl border border-slate-200 p-4 h-fit md:sticky md:top-20">
+            <form method="GET" action="http://127.0.0.1:8124/tarifeler" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Operatör</label>
+                    <select name="operator" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-sm">
+                        <option value="">Tümü</option>
+                                                    <option value="turkcell" >Turkcell</option>
+                                                    <option value="turk-telekom" >Türk Telekom</option>
+                                                    <option value="vodafone" >Vodafone</option>
+                                            </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Fatura Tipi</label>
+                    <select name="type" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-sm">
+                        <option value="">Tümü</option>
+                        <option value="faturali" >Faturalı</option>
+                        <option value="faturasiz" >Faturasız (Hazır Kart)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">En az internet (GB)</label>
+                    <input type="number" name="min_gb" value="" min="0" step="1"
+                           placeholder="örn. 20"
+                           class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">En fazla fiyat (₺)</label>
+                    <input type="number" name="max_price" value="" min="0" step="10"
+                           placeholder="örn. 300"
+                           class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-sm">
+                </div>
+
+                <label class="flex items-center gap-2 text-sm text-slate-700">
+                    <input type="checkbox" name="has_5g" value="1"  class="rounded">
+                    Sadece 5G
+                </label>
+
+                <label class="flex items-center gap-2 text-sm text-slate-700">
+                    <input type="checkbox" name="no_commitment" value="1"  class="rounded">
+                    Taahhütsüz
+                </label>
+
+                <div class="pt-2 space-y-2">
+                    <button type="submit"
+                            class="w-full bg-indigo-600 text-white text-sm font-semibold rounded-lg py-2 hover:bg-indigo-700">
+                        Filtrele
+                    </button>
+                    <a href="http://127.0.0.1:8124/tarifeler"
+                       class="block text-center text-xs text-slate-400 hover:text-slate-600">Filtreleri temizle</a>
+                </div>
+            </form>
+        </aside>
+
+        
+        <div>
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-sm text-slate-500">51 tarife bulundu</span>
+                <form method="GET" action="http://127.0.0.1:8124/tarifeler">
+                                        <select name="sort" onchange="this.form.submit()"
+                            class="border border-slate-300 rounded-lg px-2 py-1.5 text-sm">
+                        <option value="price_asc" selected>En ucuz</option>
+                        <option value="price_desc" >En pahalı</option>
+                        <option value="gb_desc" >En çok internet</option>
+                        <option value="per_gb_asc" >GB başına en ucuz</option>
+                    </select>
+                </form>
+            </div>
+
+            <div class="space-y-3">
+                                    <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 hover:shadow-md transition">
+    
+    <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+            <a href="http://127.0.0.1:8124/tarife/hazir-kart-5-gb-tt-faturasiz-5gb"
+               class="font-semibold text-slate-900 truncate hover:text-indigo-600">Hazır Kart 5 GB</a>
+                                        <span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">TAAHHÜTSÜZ</span>
+                    </div>
+        <a href="http://127.0.0.1:8124/operator/turk-telekom"
+           class="text-sm text-slate-500 hover:text-indigo-600">Türk Telekom</a>
+
+        <div class="mt-1">
+            <a href="http://127.0.0.1:8124/tarife/hazir-kart-5-gb-tt-faturasiz-5gb" class="text-xs text-indigo-600 hover:underline">Detayları gör →</a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-slate-600">
+            <span>📶 <b>5 GB</b></span>
+                            <span>📞 250 dk</span>
+                                        <span class="text-slate-400">≈ 19,98 ₺/GB</span>
+                    </div>
+
+        <label class="inline-flex items-center gap-1.5 mt-2 text-xs text-slate-500 cursor-pointer select-none">
+            <input type="checkbox" class="compare-check rounded" value="23"
+                   data-name="Hazır Kart 5 GB">
+            Karşılaştır
+        </label>
+    </div>
+
+    <div class="shrink-0 text-right">
+                    <div class="text-xl font-bold text-slate-900">99,90 ₺</div>
+            <div class="text-[11px] text-slate-400">/ ay</div>
+                <a href="http://127.0.0.1:8124/git/23" target="_blank"
+           class="inline-block mt-2 text-xs font-semibold bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">
+            Tarifeye Git →
+        </a>
+    </div>
+</div>
+                                    <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 hover:shadow-md transition">
+    
+    <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+            <a href="http://127.0.0.1:8124/tarife/kolay-paket-6-gb-vf-kolay-6gb"
+               class="font-semibold text-slate-900 truncate hover:text-indigo-600">Kolay Paket 6 GB</a>
+                                        <span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">TAAHHÜTSÜZ</span>
+                    </div>
+        <a href="http://127.0.0.1:8124/operator/vodafone"
+           class="text-sm text-slate-500 hover:text-indigo-600">Vodafone</a>
+
+        <div class="mt-1">
+            <a href="http://127.0.0.1:8124/tarife/kolay-paket-6-gb-vf-kolay-6gb" class="text-xs text-indigo-600 hover:underline">Detayları gör →</a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-slate-600">
+            <span>📶 <b>6 GB</b></span>
+                            <span>📞 300 dk</span>
+                                        <span class="text-slate-400">≈ 16,65 ₺/GB</span>
+                    </div>
+
+        <label class="inline-flex items-center gap-1.5 mt-2 text-xs text-slate-500 cursor-pointer select-none">
+            <input type="checkbox" class="compare-check rounded" value="48"
+                   data-name="Kolay Paket 6 GB">
+            Karşılaştır
+        </label>
+    </div>
+
+    <div class="shrink-0 text-right">
+                    <div class="text-xl font-bold text-slate-900">99,90 ₺</div>
+            <div class="text-[11px] text-slate-400">/ ay</div>
+                <a href="http://127.0.0.1:8124/git/48" target="_blank"
+           class="inline-block mt-2 text-xs font-semibold bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">
+            Tarifeye Git →
+        </a>
+    </div>
+</div>
+                                    <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 hover:shadow-md transition">
+    
+    <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+            <a href="http://127.0.0.1:8124/tarife/hazir-kart-6-gb-tcell-hazir-6gb"
+               class="font-semibold text-slate-900 truncate hover:text-indigo-600">Hazır Kart 6 GB</a>
+                                        <span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">TAAHHÜTSÜZ</span>
+                    </div>
+        <a href="http://127.0.0.1:8124/operator/turkcell"
+           class="text-sm text-slate-500 hover:text-indigo-600">Turkcell</a>
+
+        <div class="mt-1">
+            <a href="http://127.0.0.1:8124/tarife/hazir-kart-6-gb-tcell-hazir-6gb" class="text-xs text-indigo-600 hover:underline">Detayları gör →</a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-slate-600">
+            <span>📶 <b>6 GB</b></span>
+                            <span>📞 300 dk</span>
+                                        <span class="text-slate-400">≈ 18,32 ₺/GB</span>
+                    </div>
+
+        <label class="inline-flex items-center gap-1.5 mt-2 text-xs text-slate-500 cursor-pointer select-none">
+            <input type="checkbox" class="compare-check rounded" value="36"
+                   data-name="Hazır Kart 6 GB">
+            Karşılaştır
+        </label>
+    </div>
+
+    <div class="shrink-0 text-right">
+                    <div class="text-xl font-bold text-slate-900">109,90 ₺</div>
+            <div class="text-[11px] text-slate-400">/ ay</div>
+                <a href="http://127.0.0.1:8124/git/36" target="_blank"
+           class="inline-block mt-2 text-xs font-semibold bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">
+            Tarifeye Git →
+        </a>
+    </div>
+</div>
+                                    <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 hover:shadow-md transition">
+    
+    <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+            <a href="http://127.0.0.1:8124/tarife/kolay-paket-12-gb-vf-kolay-12gb"
+               class="font-semibold text-slate-900 truncate hover:text-indigo-600">Kolay Paket 12 GB</a>
+                                        <span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">TAAHHÜTSÜZ</span>
+                    </div>
+        <a href="http://127.0.0.1:8124/operator/vodafone"
+           class="text-sm text-slate-500 hover:text-indigo-600">Vodafone</a>
+
+        <div class="mt-1">
+            <a href="http://127.0.0.1:8124/tarife/kolay-paket-12-gb-vf-kolay-12gb" class="text-xs text-indigo-600 hover:underline">Detayları gör →</a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-slate-600">
+            <span>📶 <b>12 GB</b></span>
+                            <span>📞 600 dk</span>
+                                        <span class="text-slate-400">≈ 11,66 ₺/GB</span>
+                    </div>
+
+        <label class="inline-flex items-center gap-1.5 mt-2 text-xs text-slate-500 cursor-pointer select-none">
+            <input type="checkbox" class="compare-check rounded" value="12"
+                   data-name="Kolay Paket 12 GB">
+            Karşılaştır
+        </label>
+    </div>
+
+    <div class="shrink-0 text-right">
+                    <div class="text-xl font-bold text-slate-900">139,90 ₺</div>
+            <div class="text-[11px] text-slate-400">/ ay</div>
+                <a href="http://127.0.0.1:8124/git/12" target="_blank"
+           class="inline-block mt-2 text-xs font-semibold bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">
+            Tarifeye Git →
+        </a>
+    </div>
+</div>
+                                    <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 hover:shadow-md transition">
+    
+    <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+            <a href="http://127.0.0.1:8124/tarife/hazir-kart-10-gb-tt-faturasiz-10gb"
+               class="font-semibold text-slate-900 truncate hover:text-indigo-600">Hazır Kart 10 GB</a>
+                                        <span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">TAAHHÜTSÜZ</span>
+                    </div>
+        <a href="http://127.0.0.1:8124/operator/turk-telekom"
+           class="text-sm text-slate-500 hover:text-indigo-600">Türk Telekom</a>
+
+        <div class="mt-1">
+            <a href="http://127.0.0.1:8124/tarife/hazir-kart-10-gb-tt-faturasiz-10gb" class="text-xs text-indigo-600 hover:underline">Detayları gör →</a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-slate-600">
+            <span>📶 <b>10 GB</b></span>
+                            <span>📞 500 dk</span>
+                                        <span class="text-slate-400">≈ 14,99 ₺/GB</span>
+                    </div>
+
+        <label class="inline-flex items-center gap-1.5 mt-2 text-xs text-slate-500 cursor-pointer select-none">
+            <input type="checkbox" class="compare-check rounded" value="4"
+                   data-name="Hazır Kart 10 GB">
+            Karşılaştır
+        </label>
+    </div>
+
+    <div class="shrink-0 text-right">
+                    <div class="text-xl font-bold text-slate-900">149,90 ₺</div>
+            <div class="text-[11px] text-slate-400">/ ay</div>
+                <a href="http://127.0.0.1:8124/git/4" target="_blank"
+           class="inline-block mt-2 text-xs font-semibold bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">
+            Tarifeye Git →
+        </a>
+    </div>
+</div>
+                                    <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 hover:shadow-md transition">
+    
+    <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+            <a href="http://127.0.0.1:8124/tarife/hazir-kart-15-gb-tcell-hazir-15gb"
+               class="font-semibold text-slate-900 truncate hover:text-indigo-600">Hazır Kart 15 GB</a>
+                                        <span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">TAAHHÜTSÜZ</span>
+                    </div>
+        <a href="http://127.0.0.1:8124/operator/turkcell"
+           class="text-sm text-slate-500 hover:text-indigo-600">Turkcell</a>
+
+        <div class="mt-1">
+            <a href="http://127.0.0.1:8124/tarife/hazir-kart-15-gb-tcell-hazir-15gb" class="text-xs text-indigo-600 hover:underline">Detayları gör →</a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-slate-600">
+            <span>📶 <b>15 GB</b></span>
+                            <span>📞 750 dk</span>
+                                        <span class="text-slate-400">≈ 11,33 ₺/GB</span>
+                    </div>
+
+        <label class="inline-flex items-center gap-1.5 mt-2 text-xs text-slate-500 cursor-pointer select-none">
+            <input type="checkbox" class="compare-check rounded" value="8"
+                   data-name="Hazır Kart 15 GB">
+            Karşılaştır
+        </label>
+    </div>
+
+    <div class="shrink-0 text-right">
+                    <div class="text-xl font-bold text-slate-900">169,90 ₺</div>
+            <div class="text-[11px] text-slate-400">/ ay</div>
+                <a href="http://127.0.0.1:8124/git/8" target="_blank"
+           class="inline-block mt-2 text-xs font-semibold bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">
+            Tarifeye Git →
+        </a>
+    </div>
+</div>
+                                    <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 hover:shadow-md transition">
+    
+    <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+            <a href="http://127.0.0.1:8124/tarife/freezone-15-gb-vf-freezone-15gb"
+               class="font-semibold text-slate-900 truncate hover:text-indigo-600">FreeZone 15 GB</a>
+                                        <span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">TAAHHÜTSÜZ</span>
+                    </div>
+        <a href="http://127.0.0.1:8124/operator/vodafone"
+           class="text-sm text-slate-500 hover:text-indigo-600">Vodafone</a>
+
+        <div class="mt-1">
+            <a href="http://127.0.0.1:8124/tarife/freezone-15-gb-vf-freezone-15gb" class="text-xs text-indigo-600 hover:underline">Detayları gör →</a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-slate-600">
+            <span>📶 <b>15 GB</b></span>
+                            <span>📞 1,000 dk</span>
+                                        <span class="text-slate-400">≈ 11,33 ₺/GB</span>
+                    </div>
+
+        <label class="inline-flex items-center gap-1.5 mt-2 text-xs text-slate-500 cursor-pointer select-none">
+            <input type="checkbox" class="compare-check rounded" value="45"
+                   data-name="FreeZone 15 GB">
+            Karşılaştır
+        </label>
+    </div>
+
+    <div class="shrink-0 text-right">
+                    <div class="text-xs text-slate-400 line-through">269,90 ₺</div>
+            <div class="text-xl font-bold text-indigo-600">169,90 ₺</div>
+            <div class="text-[11px] text-amber-600">ilk 6 ay</div>
+                <a href="http://127.0.0.1:8124/git/45" target="_blank"
+           class="inline-block mt-2 text-xs font-semibold bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">
+            Tarifeye Git →
+        </a>
+    </div>
+</div>
+                                    <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 hover:shadow-md transition">
+    
+    <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+            <a href="http://127.0.0.1:8124/tarife/gnc-12-gb-tcell-gnc-12gb"
+               class="font-semibold text-slate-900 truncate hover:text-indigo-600">GNÇ 12 GB</a>
+                                        <span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">TAAHHÜTSÜZ</span>
+                    </div>
+        <a href="http://127.0.0.1:8124/operator/turkcell"
+           class="text-sm text-slate-500 hover:text-indigo-600">Turkcell</a>
+
+        <div class="mt-1">
+            <a href="http://127.0.0.1:8124/tarife/gnc-12-gb-tcell-gnc-12gb" class="text-xs text-indigo-600 hover:underline">Detayları gör →</a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-slate-600">
+            <span>📶 <b>12 GB</b></span>
+                            <span>📞 1,000 dk</span>
+                                        <span class="text-slate-400">≈ 14,99 ₺/GB</span>
+                    </div>
+
+        <label class="inline-flex items-center gap-1.5 mt-2 text-xs text-slate-500 cursor-pointer select-none">
+            <input type="checkbox" class="compare-check rounded" value="30"
+                   data-name="GNÇ 12 GB">
+            Karşılaştır
+        </label>
+    </div>
+
+    <div class="shrink-0 text-right">
+                    <div class="text-xs text-slate-400 line-through">259,90 ₺</div>
+            <div class="text-xl font-bold text-indigo-600">179,90 ₺</div>
+            <div class="text-[11px] text-amber-600">ilk 6 ay</div>
+                <a href="http://127.0.0.1:8124/git/30" target="_blank"
+           class="inline-block mt-2 text-xs font-semibold bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">
+            Tarifeye Git →
+        </a>
+    </div>
+</div>
+                                    <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 hover:shadow-md transition">
+    
+    <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+            <a href="http://127.0.0.1:8124/tarife/freezone-kolay-25-gb-vf-kolay-genc-25gb"
+               class="font-semibold text-slate-900 truncate hover:text-indigo-600">FreeZone Kolay 25 GB</a>
+                                        <span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">TAAHHÜTSÜZ</span>
+                    </div>
+        <a href="http://127.0.0.1:8124/operator/vodafone"
+           class="text-sm text-slate-500 hover:text-indigo-600">Vodafone</a>
+
+        <div class="mt-1">
+            <a href="http://127.0.0.1:8124/tarife/freezone-kolay-25-gb-vf-kolay-genc-25gb" class="text-xs text-indigo-600 hover:underline">Detayları gör →</a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-slate-600">
+            <span>📶 <b>25 GB</b></span>
+                            <span>📞 750 dk</span>
+                                        <span class="text-slate-400">≈ 7,20 ₺/GB</span>
+                    </div>
+
+        <label class="inline-flex items-center gap-1.5 mt-2 text-xs text-slate-500 cursor-pointer select-none">
+            <input type="checkbox" class="compare-check rounded" value="50"
+                   data-name="FreeZone Kolay 25 GB">
+            Karşılaştır
+        </label>
+    </div>
+
+    <div class="shrink-0 text-right">
+                    <div class="text-xl font-bold text-slate-900">179,90 ₺</div>
+            <div class="text-[11px] text-slate-400">/ ay</div>
+                <a href="http://127.0.0.1:8124/git/50" target="_blank"
+           class="inline-block mt-2 text-xs font-semibold bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">
+            Tarifeye Git →
+        </a>
+    </div>
+</div>
+                                    <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 hover:shadow-md transition">
+    
+    <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+            <a href="http://127.0.0.1:8124/tarife/red-genc-22-gb-vf-redbull-20gb"
+               class="font-semibold text-slate-900 truncate hover:text-indigo-600">Red Genç 22 GB</a>
+                                </div>
+        <a href="http://127.0.0.1:8124/operator/vodafone"
+           class="text-sm text-slate-500 hover:text-indigo-600">Vodafone</a>
+
+        <div class="mt-1">
+            <a href="http://127.0.0.1:8124/tarife/red-genc-22-gb-vf-redbull-20gb" class="text-xs text-indigo-600 hover:underline">Detayları gör →</a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-slate-600">
+            <span>📶 <b>22 GB</b></span>
+                            <span>📞 1,250 dk</span>
+                                        <span class="text-slate-400">≈ 8,63 ₺/GB</span>
+                    </div>
+
+        <label class="inline-flex items-center gap-1.5 mt-2 text-xs text-slate-500 cursor-pointer select-none">
+            <input type="checkbox" class="compare-check rounded" value="9"
+                   data-name="Red Genç 22 GB">
+            Karşılaştır
+        </label>
+    </div>
+
+    <div class="shrink-0 text-right">
+                    <div class="text-xs text-slate-400 line-through">289,90 ₺</div>
+            <div class="text-xl font-bold text-indigo-600">189,90 ₺</div>
+            <div class="text-[11px] text-amber-600">ilk 9 ay</div>
+                <a href="http://127.0.0.1:8124/git/9" target="_blank"
+           class="inline-block mt-2 text-xs font-semibold bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">
+            Tarifeye Git →
+        </a>
+    </div>
+</div>
+                                    <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 hover:shadow-md transition">
+    
+    <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+            <a href="http://127.0.0.1:8124/tarife/hazir-kart-15-gb-tt-faturasiz-15gb"
+               class="font-semibold text-slate-900 truncate hover:text-indigo-600">Hazır Kart 15 GB</a>
+                                        <span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">TAAHHÜTSÜZ</span>
+                    </div>
+        <a href="http://127.0.0.1:8124/operator/turk-telekom"
+           class="text-sm text-slate-500 hover:text-indigo-600">Türk Telekom</a>
+
+        <div class="mt-1">
+            <a href="http://127.0.0.1:8124/tarife/hazir-kart-15-gb-tt-faturasiz-15gb" class="text-xs text-indigo-600 hover:underline">Detayları gör →</a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-slate-600">
+            <span>📶 <b>15 GB</b></span>
+                            <span>📞 750 dk</span>
+                                        <span class="text-slate-400">≈ 12,66 ₺/GB</span>
+                    </div>
+
+        <label class="inline-flex items-center gap-1.5 mt-2 text-xs text-slate-500 cursor-pointer select-none">
+            <input type="checkbox" class="compare-check rounded" value="24"
+                   data-name="Hazır Kart 15 GB">
+            Karşılaştır
+        </label>
+    </div>
+
+    <div class="shrink-0 text-right">
+                    <div class="text-xl font-bold text-slate-900">189,90 ₺</div>
+            <div class="text-[11px] text-slate-400">/ ay</div>
+                <a href="http://127.0.0.1:8124/git/24" target="_blank"
+           class="inline-block mt-2 text-xs font-semibold bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">
+            Tarifeye Git →
+        </a>
+    </div>
+</div>
+                                    <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 hover:shadow-md transition">
+    
+    <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+            <a href="http://127.0.0.1:8124/tarife/uyumlu-5-gb-vf-uyumlu-5gb"
+               class="font-semibold text-slate-900 truncate hover:text-indigo-600">Uyumlu 5 GB</a>
+                                        <span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">TAAHHÜTSÜZ</span>
+                    </div>
+        <a href="http://127.0.0.1:8124/operator/vodafone"
+           class="text-sm text-slate-500 hover:text-indigo-600">Vodafone</a>
+
+        <div class="mt-1">
+            <a href="http://127.0.0.1:8124/tarife/uyumlu-5-gb-vf-uyumlu-5gb" class="text-xs text-indigo-600 hover:underline">Detayları gör →</a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-slate-600">
+            <span>📶 <b>5 GB</b></span>
+                            <span>📞 500 dk</span>
+                                        <span class="text-slate-400">≈ 37,98 ₺/GB</span>
+                    </div>
+
+        <label class="inline-flex items-center gap-1.5 mt-2 text-xs text-slate-500 cursor-pointer select-none">
+            <input type="checkbox" class="compare-check rounded" value="39"
+                   data-name="Uyumlu 5 GB">
+            Karşılaştır
+        </label>
+    </div>
+
+    <div class="shrink-0 text-right">
+                    <div class="text-xl font-bold text-slate-900">189,90 ₺</div>
+            <div class="text-[11px] text-slate-400">/ ay</div>
+                <a href="http://127.0.0.1:8124/git/39" target="_blank"
+           class="inline-block mt-2 text-xs font-semibold bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">
+            Tarifeye Git →
+        </a>
+    </div>
+</div>
+                                    <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 hover:shadow-md transition">
+    
+    <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+            <a href="http://127.0.0.1:8124/tarife/genclik-20-gb-tt-genc-20gb"
+               class="font-semibold text-slate-900 truncate hover:text-indigo-600">Gençlik 20 GB</a>
+                                </div>
+        <a href="http://127.0.0.1:8124/operator/turk-telekom"
+           class="text-sm text-slate-500 hover:text-indigo-600">Türk Telekom</a>
+
+        <div class="mt-1">
+            <a href="http://127.0.0.1:8124/tarife/genclik-20-gb-tt-genc-20gb" class="text-xs text-indigo-600 hover:underline">Detayları gör →</a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-slate-600">
+            <span>📶 <b>20 GB</b></span>
+                            <span>📞 1,000 dk</span>
+                                        <span class="text-slate-400">≈ 10,00 ₺/GB</span>
+                    </div>
+
+        <label class="inline-flex items-center gap-1.5 mt-2 text-xs text-slate-500 cursor-pointer select-none">
+            <input type="checkbox" class="compare-check rounded" value="1"
+                   data-name="Gençlik 20 GB">
+            Karşılaştır
+        </label>
+    </div>
+
+    <div class="shrink-0 text-right">
+                    <div class="text-xs text-slate-400 line-through">299,90 ₺</div>
+            <div class="text-xl font-bold text-indigo-600">199,90 ₺</div>
+            <div class="text-[11px] text-amber-600">ilk 6 ay</div>
+                <a href="http://127.0.0.1:8124/git/1" target="_blank"
+           class="inline-block mt-2 text-xs font-semibold bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">
+            Tarifeye Git →
+        </a>
+    </div>
+</div>
+                                    <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 hover:shadow-md transition">
+    
+    <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+            <a href="http://127.0.0.1:8124/tarife/pratik-4-gb-tt-pratik-4gb"
+               class="font-semibold text-slate-900 truncate hover:text-indigo-600">Pratik 4 GB</a>
+                                        <span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">TAAHHÜTSÜZ</span>
+                    </div>
+        <a href="http://127.0.0.1:8124/operator/turk-telekom"
+           class="text-sm text-slate-500 hover:text-indigo-600">Türk Telekom</a>
+
+        <div class="mt-1">
+            <a href="http://127.0.0.1:8124/tarife/pratik-4-gb-tt-pratik-4gb" class="text-xs text-indigo-600 hover:underline">Detayları gör →</a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-slate-600">
+            <span>📶 <b>4 GB</b></span>
+                            <span>📞 500 dk</span>
+                                        <span class="text-slate-400">≈ 49,98 ₺/GB</span>
+                    </div>
+
+        <label class="inline-flex items-center gap-1.5 mt-2 text-xs text-slate-500 cursor-pointer select-none">
+            <input type="checkbox" class="compare-check rounded" value="13"
+                   data-name="Pratik 4 GB">
+            Karşılaştır
+        </label>
+    </div>
+
+    <div class="shrink-0 text-right">
+                    <div class="text-xl font-bold text-slate-900">199,90 ₺</div>
+            <div class="text-[11px] text-slate-400">/ ay</div>
+                <a href="http://127.0.0.1:8124/git/13" target="_blank"
+           class="inline-block mt-2 text-xs font-semibold bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">
+            Tarifeye Git →
+        </a>
+    </div>
+</div>
+                                    <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4 hover:shadow-md transition">
+    
+    <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+            <a href="http://127.0.0.1:8124/tarife/gnc-hazir-kart-30-gb-tcell-hazir-genc-30gb"
+               class="font-semibold text-slate-900 truncate hover:text-indigo-600">GNÇ Hazır Kart 30 GB</a>
+                                        <span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">TAAHHÜTSÜZ</span>
+                    </div>
+        <a href="http://127.0.0.1:8124/operator/turkcell"
+           class="text-sm text-slate-500 hover:text-indigo-600">Turkcell</a>
+
+        <div class="mt-1">
+            <a href="http://127.0.0.1:8124/tarife/gnc-hazir-kart-30-gb-tcell-hazir-genc-30gb" class="text-xs text-indigo-600 hover:underline">Detayları gör →</a>
+        </div>
+
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-slate-600">
+            <span>📶 <b>30 GB</b></span>
+                            <span>📞 750 dk</span>
+                                        <span class="text-slate-400">≈ 6,66 ₺/GB</span>
+                    </div>
+
+        <label class="inline-flex items-center gap-1.5 mt-2 text-xs text-slate-500 cursor-pointer select-none">
+            <input type="checkbox" class="compare-check rounded" value="38"
+                   data-name="GNÇ Hazır Kart 30 GB">
+            Karşılaştır
+        </label>
+    </div>
+
+    <div class="shrink-0 text-right">
+                    <div class="text-xl font-bold text-slate-900">199,90 ₺</div>
+            <div class="text-[11px] text-slate-400">/ ay</div>
+                <a href="http://127.0.0.1:8124/git/38" target="_blank"
+           class="inline-block mt-2 text-xs font-semibold bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700">
+            Tarifeye Git →
+        </a>
+    </div>
+</div>
+                            </div>
+
+            <div class="mt-6">
+                <nav role="navigation" aria-label="Pagination Navigation">
+
+        <div class="flex gap-2 items-center justify-between sm:hidden">
+
+                            <span class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-300 cursor-not-allowed leading-5 rounded-md dark:text-gray-300 dark:bg-gray-700 dark:border-gray-600">
+                    &laquo; Previous
+                </span>
+            
+                            <a href="http://127.0.0.1:8124/tarifeler?page=2" rel="next" class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-800 bg-white border border-gray-300 leading-5 rounded-md hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-800 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-200 dark:focus:border-blue-700 dark:active:bg-gray-700 dark:active:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 dark:hover:text-gray-200">
+                    Next &raquo;
+                </a>
+            
+        </div>
+
+        <div class="hidden sm:flex-1 sm:flex sm:gap-2 sm:items-center sm:justify-between">
+
+            <div>
+                <p class="text-sm text-gray-700 leading-5 dark:text-gray-600">
+                    Showing
+                                            <span class="font-medium">1</span>
+                        to
+                        <span class="font-medium">15</span>
+                                        of
+                    <span class="font-medium">51</span>
+                    results
+                </p>
+            </div>
+
+            <div>
+                <span class="inline-flex rtl:flex-row-reverse shadow-sm rounded-md">
+
+                    
+                                            <span aria-disabled="true" aria-label="&amp;laquo; Previous">
+                            <span class="inline-flex items-center px-2 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-not-allowed rounded-l-md leading-5 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-400" aria-hidden="true">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                        </span>
+                    
+                    
+                                            
+                        
+                        
+                                                                                                                        <span aria-current="page">
+                                        <span class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-gray-200 border border-gray-300 cursor-default leading-5 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300">1</span>
+                                    </span>
+                                                                                                                                <a href="http://127.0.0.1:8124/tarifeler?page=2" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 2">
+                                        2
+                                    </a>
+                                                                                                                                <a href="http://127.0.0.1:8124/tarifeler?page=3" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 3">
+                                        3
+                                    </a>
+                                                                                                                                <a href="http://127.0.0.1:8124/tarifeler?page=4" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 4">
+                                        4
+                                    </a>
+                                                                                                        
+                    
+                                            <a href="http://127.0.0.1:8124/tarifeler?page=2" rel="next" class="inline-flex items-center px-2 py-2 -ml-px text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-md leading-5 hover:text-gray-400 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-500 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:active:bg-gray-700 dark:focus:border-blue-800 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-gray-300" aria-label="Next &amp;raquo;">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                                    </span>
+            </div>
+        </div>
+    </nav>
+
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <footer class="border-t border-slate-200 mt-16 py-8 text-center text-sm text-slate-400">
+        Tarife.kıyasla — Türkiye mobil tarife karşılaştırma platformu · Demo
+    </footer>
+
+    
+    <div id="compare-bar"
+         class="fixed bottom-0 inset-x-0 bg-slate-900 text-white translate-y-full transition-transform duration-200 z-20">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <span id="compare-count" class="text-sm">0 tarife seçildi</span>
+            <div class="flex items-center gap-3">
+                <button id="compare-clear" type="button" class="text-xs text-slate-300 hover:text-white">Temizle</button>
+                <a id="compare-go" href="#"
+                   class="text-sm font-semibold bg-indigo-500 px-4 py-2 rounded-lg hover:bg-indigo-400">
+                    Karşılaştır →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const MAX = 4;
+            const bar = document.getElementById('compare-bar');
+            const countEl = document.getElementById('compare-count');
+            const goEl = document.getElementById('compare-go');
+            const selected = new Map(); // id -> name
+
+            function refresh() {
+                countEl.textContent = selected.size + ' tarife seçildi' +
+                    (selected.size >= MAX ? ' (en fazla ' + MAX + ')' : '');
+                goEl.href = 'http://127.0.0.1:8124/karsilastir?ids=' + Array.from(selected.keys()).join(',');
+                bar.style.transform = selected.size ? 'translateY(0)' : 'translateY(100%)';
+            }
+
+            document.addEventListener('change', function (e) {
+                const box = e.target.closest('.compare-check');
+                if (!box) return;
+                if (box.checked) {
+                    if (selected.size >= MAX) { box.checked = false; return; }
+                    selected.set(box.value, box.dataset.name);
+                } else {
+                    selected.delete(box.value);
+                }
+                refresh();
+            });
+
+            document.getElementById('compare-clear').addEventListener('click', function () {
+                selected.clear();
+                document.querySelectorAll('.compare-check:checked').forEach(b => b.checked = false);
+                refresh();
+            });
+        })();
+    </script>
+</body>
+</html>
